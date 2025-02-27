@@ -7,17 +7,21 @@ class webAPP:
         server_socket.bind((hostname, port))
         server_socket.listen(5)
         print("Servidor iniciado en http://localhost:{port}/".format(port=port))
-        while True:
-            client_socket, address = server_socket.accept()
-            print("Conexión establecida con", address)
-            req = client_socket.recv(2048)
-            print(req)
+        try:
+            while True:
+                client_socket, address = server_socket.accept()
+                print("Conexión establecida con", address)
+                req = client_socket.recv(2048)
+                print(req)
 
-            obj = self.analyze(req)
-            resp = self.process(obj)
+                obj = self.analyze(req)
+                resp = self.process(obj)
 
-            client_socket.send(resp)
-            client_socket.close()
+                client_socket.send(resp)
+                client_socket.close()
+        except KeyboardInterrupt:
+            print("Cerrando el servidor...")
+            server_socket.close()
 
     def analyze(self, req ):
         return None
