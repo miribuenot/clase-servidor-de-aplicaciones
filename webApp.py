@@ -1,15 +1,17 @@
 import socket
 
 class webAPP:
-    def __init__(self):
+    def __init__(self, hostname, port):
         server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        server_socket.bind(("0.0.0.0", 1234))
+        server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        server_socket.bind((hostname, port))
         server_socket.listen(5)
-        print('Servidor iniciado en http://localhost:1234/')
+        print("Servidor iniciado en http://localhost:{port}/".format(port=port))
         while True:
             client_socket, address = server_socket.accept()
             print("Conexión establecida con", address)
             req = client_socket.recv(2048)
+            print(req)
 
             obj = self.analyze(req)
             resp = self.process(obj)
@@ -18,10 +20,11 @@ class webAPP:
             client_socket.close()
 
     def analyze(self, req ):
-        pass
+        return None
 
     def process(self, obj):
-        pass
+        resp = "HTTP/1.1 200 OK\r\n\r\n<html><body><h1>Clase base </h1></body></html>"
+        return resp.encode('utf-8')
 
 if __name__ == "__main__":
-    app = webAPP()
+    app = webAPP("localhost", 1234)

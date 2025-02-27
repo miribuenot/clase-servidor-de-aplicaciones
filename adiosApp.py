@@ -11,8 +11,11 @@ class holaApp(webAPP):
         if obj == '/':
             resp = "HTTP/1.1 200 OK\r\n\r\n<html><body><h1>Adios mundo cruel </h1></body></html>"
             return resp.encode('utf-8')
+        elif obj == '/favicon.ico':
+            resp = "HTTP/1.1 200 OK\r\n\r\n"
+            return resp.encode('utf-8')
         else:
             resp = "HTTP/1.1 404 Not Found\r\n\r\n<html><body><h1>Recurso no encontrado </h1></body></html>"
             return resp.encode('utf-8')
 if __name__ == "__main__":
-    app = holaApp()
+    app = holaApp("localhost", 1234)
